@@ -1,10 +1,12 @@
-from fastapi import FastAPI
+
 import uvicorn
 from pydantic import BaseModel
 import _sqlite3
 import csv
-from classes.soldier import Soldier
+from classes.Residence import Residence
 import func
+from fastapi import FastAPI
+import sqlite3
 
 app = FastAPI()
 
@@ -37,7 +39,46 @@ def get_csv(path_of_csv):
 
 @app.get("/space")
 def space():
-    for
+    return Residence.present
+
+
+@app.get("/waitingList")
+def waiting_list():
+    return Residence.not_present
+
+@app.get("/search,{name}")
+def search(name):
+    temp =  func.load_lines("csv/hayal_300_no_status.csv")
+    for i in temp:
+        if i.first_name == name:
+            return i
+    return " not found"
+
+
+
+app = FastAPI()
+
+# שם הקובץ של SQLite
+DB_PATH = "school.db"
+
+def get_connection():
+    return sqlite3.connect(DB_PATH)
+
+@app.get("/initializeScheme")
+def db():
+    conn = get_connection()
+
+
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+
+
+
+    cur.execute("create dable army ")
+
+    rows = cur.fetchall()
+
+    conn.close()
 
 
 
@@ -47,7 +88,8 @@ def space():
 
 
 
-    return reader
+
+
 
 
 if __name__ == "__main__":

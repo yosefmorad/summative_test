@@ -2,6 +2,7 @@ from classes.soldier import Soldier
 from room import Room
 class Residence:
     present = []
+    not_present = []
     obj_rooms = [Room() for room in range(10)]
 
     @staticmethod
